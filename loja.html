@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loja</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function Carrinho(props){
+  return (
+    <>
+      <h2>Carrinho</h2>
+      <ul>
+        {props.produtos.map((p, i) => (
+          <li key={i}>
+            {p.nome} - R$ {p.preco}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function ListaDesejos(props){
+  return (
+    <>
+      <h2>Lista de Desejos</h2>
+      <ul>
+        {props.produtos.map((p, i) => (
+          <li key={i}>{p.nome}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function HistoricoCompras(props){
+  return (
+    <>
+      <h2>Histórico de Compras</h2>
+      <ul>
+        {props.produtos.map((p, i) => (
+          <li key={i}>
+            {p.nome} - comprado em: {p.data}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function App(){
+
+  const carrinho = [
+    {nome:"Mouse Gamer", preco:120},
+    {nome:"Teclado Mecânico", preco:250},
+    {nome:"Headset", preco:180}
+  ];
+
+  const desejos = [
+    {nome:"Monitor 27''"},
+    {nome:"Placa de Vídeo"},
+    {nome:"Cadeira Gamer"}
+  ];
+
+  const historico = [
+    {nome:"SSD 1TB", data:"02/03/2026"},
+    {nome:"Notebook", data:"15/02/2026"}
+  ];
+
+  return(
+    <>
+      <h1>Minha Loja</h1>
+
+      <Carrinho produtos={carrinho} />
+      <ListaDesejos produtos={desejos} />
+      <HistoricoCompras produtos={historico} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>
